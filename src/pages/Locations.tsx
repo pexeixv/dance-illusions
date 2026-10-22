@@ -30,11 +30,11 @@ export const locations = [
   },
   {
     name: 'Porvorim',
-    venue: 'CoPlay, Porvorim Gymkhana',
+    venue: 'Clergy Home',
     address: 'Porvorim, Goa 403501',
     schedule: 'Tuesdays & Fridays',
-    image: '/locations/coplay.png',
-    googleMapsUrl: 'https://maps.app.goo.gl/6Yy7k5KF4RxBEyfc9',
+    image: '/locations/clergy-home.png',
+    googleMapsUrl: 'https://maps.app.goo.gl/eHP9rq6W3fzAHnFr9',
   },
 ]
 
