@@ -4,7 +4,14 @@ import {
   formatDateWithOrdinal,
   getEarliestStartDate,
 } from './utils/functions.ts'
-import { BatchConfig, DanceEnum, DayEnum, LevelEnum, LocationEnum, PhaseEnum } from './utils/types.ts'
+import {
+  BatchConfig,
+  DanceEnum,
+  DayEnum,
+  LevelEnum,
+  LocationEnum,
+  PhaseEnum,
+} from './utils/types.ts'
 
 const metaEnv = (import.meta as unknown as { env?: Record<string, string> })?.env
 
@@ -34,44 +41,52 @@ export const showDialog = true
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export const currentBatch: BatchConfig | null = {
-  month1: 'October',
-  month2: 'November',
+  month1: 'November',
+  month2: '',
   year: 2026,
   seasonDescription:
-    'Step into the wedding and Christmas season with our exciting October-November Social Jive sessions, perfect for beginners and dancers looking to sharpen their skills, at a location near you!',
+    'Step into the wedding and Christmas season with our exciting November Waltz sessions, perfect for beginners and dancers looking to sharpen their skills, at a location near you!',
   locations: [
     {
       location: LocationEnum.FATORDA,
-      dance: DanceEnum.SOCIAL_JIVE,
+      dance: DanceEnum.AMERICAN_WALTZ,
       day: [DayEnum.MONDAY, DayEnum.THURSDAY],
       time: '7:00 PM - 9:00 PM',
       level: [LevelEnum.BEGINNER],
-      startDate: '2026-10-08',
-      poster: '/posters/fatorda-oct.jpeg',
+      startDate: '2026-11-05',
+      poster: '/posters/waltz-nov-26.png',
     },
     {
       location: LocationEnum.PORVORIM,
-      dance: DanceEnum.SOCIAL_JIVE,
+      dance: DanceEnum.AMERICAN_WALTZ,
       day: [DayEnum.TUESDAY, DayEnum.FRIDAY],
       time: '7:00 PM - 9:00 PM',
       level: [LevelEnum.BEGINNER],
-      startDate: '2026-10-06',
-      poster: '/posters/porvorim-oct.jpeg',
+      startDate: '2026-11-03',
+      poster: '/posters/waltz-nov-26.png',
     },
     {
       location: LocationEnum.VASCO,
-      dance: DanceEnum.SOCIAL_JIVE,
+      dance: DanceEnum.INTL_WALTZ,
       day: [DayEnum.WEDNESDAY, DayEnum.SATURDAY],
       time: '7:00 PM - 9:00 PM',
       level: [LevelEnum.BEGINNER],
-      startDate: '2026-10-07',
-      poster: '/posters/vasco-oct.jpeg',
+      startDate: '2026-11-04',
+      poster: '/posters/waltz-nov-26.png',
+    },
+    {
+      location: LocationEnum.MARGAO,
+      dance: DanceEnum.CRASH_COURSE,
+      day: [DayEnum.SUNDAY],
+      time: '10:30 AM - 1:00 PM',
+      level: [LevelEnum.BEGINNER],
+      startDate: '2026-11-15',
+      poster: '/posters/sunday-nov-26.png',
     },
   ],
 }
 
 export const nextBatch: BatchConfig | null = null
-      
 
 /** The batch to promote in popups, posters, and CTAs */
 export const promotedBatch: BatchConfig = nextBatch ?? currentBatch

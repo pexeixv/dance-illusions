@@ -71,6 +71,7 @@ export enum DanceEnum {
   TANGO = 'Tango',
   VIENNESE_WALTZ = 'Viennese Waltz',
   AMERICAN_WALTZ = 'American Waltz',
+  INTL_WALTZ = "Int'l Waltz",
   CRASH_COURSE = '7 Forms (Crash Course)',
 }
 
