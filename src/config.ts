@@ -48,13 +48,22 @@ export const currentBatch: BatchConfig | null = {
     'Step into the wedding and Christmas season with our exciting November Waltz sessions, perfect for beginners and dancers looking to sharpen their skills, at a location near you!',
   locations: [
     {
+      location: LocationEnum.MARGAO,
+      dance: DanceEnum.CRASH_COURSE,
+      day: [DayEnum.SUNDAY],
+      time: '10:30 AM - 1:00 PM',
+      level: [LevelEnum.BEGINNER],
+      startDate: '2026-11-15',
+      poster: '/posters/sunday-nov-26.png',
+    },
+    {
       location: LocationEnum.FATORDA,
       dance: DanceEnum.AMERICAN_WALTZ,
       day: [DayEnum.MONDAY, DayEnum.THURSDAY],
       time: '7:00 PM - 9:00 PM',
       level: [LevelEnum.BEGINNER],
       startDate: '2026-11-05',
-      poster: '/posters/waltz-nov-26.png',
+      // poster: '/posters/waltz-nov-26.png',
     },
     {
       location: LocationEnum.PORVORIM,
@@ -63,7 +72,7 @@ export const currentBatch: BatchConfig | null = {
       time: '7:00 PM - 9:00 PM',
       level: [LevelEnum.BEGINNER],
       startDate: '2026-11-03',
-      poster: '/posters/waltz-nov-26.png',
+      // poster: '/posters/waltz-nov-26.png',
     },
     {
       location: LocationEnum.VASCO,
@@ -73,15 +82,6 @@ export const currentBatch: BatchConfig | null = {
       level: [LevelEnum.BEGINNER],
       startDate: '2026-11-04',
       poster: '/posters/waltz-nov-26.png',
-    },
-    {
-      location: LocationEnum.MARGAO,
-      dance: DanceEnum.CRASH_COURSE,
-      day: [DayEnum.SUNDAY],
-      time: '10:30 AM - 1:00 PM',
-      level: [LevelEnum.BEGINNER],
-      startDate: '2026-11-15',
-      poster: '/posters/sunday-nov-26.png',
     },
   ],
 }

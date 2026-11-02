@@ -105,7 +105,7 @@ export function generateSchedule(batch: BatchConfig): ScheduleItem[] {
       schedule.push({ ...base, day })
     }
   }
-  
+
   return schedule.sort((a, b) => (dayOrder[a.day] || 99) - (dayOrder[b.day] || 99))
 }
 
@@ -120,7 +120,9 @@ export function generatePopupData(batch: BatchConfig) {
 
 /** Generate poster URLs from batch locations */
 export function generatePosterUrls(batch: BatchConfig): string[] {
-  return batch.locations.map((loc) => `${imageKitUrl}${loc.poster}`)
+  return batch.locations
+    .filter((loc) => loc.poster != null)
+    .map((loc) => `${imageKitUrl}${loc.poster}`)
 }
 
 export function generateBatchLabel(batch: BatchConfig): string {

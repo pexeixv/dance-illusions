@@ -12,7 +12,7 @@ export type BatchLocation = {
   time: string // Class time (e.g. '7:00 PM - 9:00 PM')
   level: LevelEnum[] // Skill levels
   startDate: string // ISO date string (e.g. '2026-08-05')
-  poster: string // Poster image path (e.g. '/posters/august-vasco.png')
+  poster?: string // Poster image path (e.g. '/posters/august-vasco.png')
 }
 
 export type BatchConfig = {

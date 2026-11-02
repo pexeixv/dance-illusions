@@ -80,7 +80,7 @@ function UpcomingClassesSection({ hideTitle = false }: Props) {
         {/* Desktop Grid */}
         <div className={`hidden md:grid md:grid-cols-3 gap-8`}>
           {posters
-            .filter((a) => !a?.includes('sunday'))
+            // .filter((a) => !a?.includes('sunday'))
             .map((poster, index) => (
               <motion.div
                 key={poster}
@@ -97,7 +97,7 @@ function UpcomingClassesSection({ hideTitle = false }: Props) {
                 />
               </motion.div>
             ))}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 4 * 0.1 }}
@@ -111,7 +111,7 @@ function UpcomingClassesSection({ hideTitle = false }: Props) {
                 className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500 "
               />
             </Link>
-          </motion.div>
+          </motion.div> */}
         </div>
 
         {/* Mobile Carousel */}
