@@ -1,12 +1,23 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { currentBatch, imageKitUrl, phase, phaseConfig, promotedBatch } from '@/config'
+import {
+  currentBatch,
+  extraPosters,
+  imageKitUrl,
+  phase,
+  phaseConfig,
+  promotedBatch,
+  showUpcomingClassesTitle,
+} from '@/config'
 import { generatePosterUrls } from '@/utils/functions'
 import { DanceEnum, PhaseEnum } from '@/utils/types'
 import { Link } from 'react-router-dom'
 
-const posters = generatePosterUrls(promotedBatch)
+const posters = [
+  ...generatePosterUrls(promotedBatch),
+  ...extraPosters.map((poster) => `${imageKitUrl}${poster}`),
+]
 
 interface Props {
   hideTitle?: boolean
@@ -63,7 +74,7 @@ function UpcomingClassesSection({ hideTitle = false }: Props) {
   return (
     <section className="py-24 relative">
       <div className="container max-w-7xl mx-auto px-6">
-        {!hideTitle && title && (
+        {showUpcomingClassesTitle && !hideTitle && title && (
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-bold text-white">
               {title}

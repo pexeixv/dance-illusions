@@ -37,6 +37,7 @@ export const phase = PhaseEnum.BATCH_ONGOING
 // Independent visibility controls
 export const showDialog = false
 export const showUpcomingClasses = true
+export const showUpcomingClassesTitle = false
 
 // ─── Batch Data Types ──────────────────────────────────────────
 
@@ -73,6 +74,9 @@ export const currentBatch: BatchConfig | null = {
 }
 
 export const nextBatch: BatchConfig | null = null
+
+/** Extra posters shown in the upcoming classes section, not linked to any class (e.g. events) */
+export const extraPosters: string[] = ['/posters/xmas-ball-2026.jpg']
 
 /** The batch to promote in popups, posters, and CTAs */
 export const promotedBatch: BatchConfig = nextBatch ?? currentBatch
