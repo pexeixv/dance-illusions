@@ -1,4 +1,4 @@
-import { currentBatch, imageKitUrl, nextBatch, promotedBatch } from '../config.ts'
+import { currentBatch, nextBatch, promotedBatch } from '../config.ts'
 import { BatchConfig, ScheduleItem } from './types.ts'
 
 export const getStartsLabel = (startsDate: string): string => {
@@ -116,13 +116,6 @@ export function generatePopupData(batch: BatchConfig) {
     style: loc.dance,
     startDate: formatDateForPopup(loc.startDate),
   }))
-}
-
-/** Generate poster URLs from batch locations */
-export function generatePosterUrls(batch: BatchConfig): string[] {
-  return batch.locations
-    .filter((loc) => loc.poster != null)
-    .map((loc) => `${imageKitUrl}${loc.poster}`)
 }
 
 export function generateBatchLabel(batch: BatchConfig): string {

@@ -59,7 +59,6 @@ export const currentBatch: BatchConfig | null = {
       time: '10:30 AM - 1:00 PM',
       level: [LevelEnum.BEGINNER],
       startDate: '2026-11-15',
-      poster: '/posters/sunday-nov-26.png',
     },
     {
       location: LocationEnum.FATORDA,
@@ -68,17 +67,20 @@ export const currentBatch: BatchConfig | null = {
       time: '7:00 PM - 9:00 PM',
       level: [LevelEnum.BEGINNER],
       startDate: '2026-11-15',
-      poster: '/posters/xmas-2026.jpg',
     },
   ],
 }
 
 export const nextBatch: BatchConfig | null = null
 
-/** Extra posters shown in the upcoming classes section, not linked to any class (e.g. events) */
-export const extraPosters: string[] = ['/posters/xmas-ball-2026.jpg']
+/** Posters shown in the upcoming classes section, in order (ImageKit paths) */
+export const posters: string[] = [
+  '/posters/sunday-nov-26.png',
+  '/posters/xmas-2026.jpg',
+  '/posters/xmas-ball-2026.jpg',
+]
 
-/** The batch to promote in popups, posters, and CTAs */
+/** The batch to promote in popups and CTAs */
 export const promotedBatch: BatchConfig = nextBatch ?? currentBatch
 
 /** e.g. "August 5th" — used in CTA descriptions */
