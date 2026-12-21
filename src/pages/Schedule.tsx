@@ -13,6 +13,8 @@ import {
   phase,
   imageKitUrl,
   breakResumeDateDisplay,
+  breakReason,
+  breakName,
   promotedBatch,
 } from '@/config'
 import { PhaseEnum, ScheduleItem } from '@/utils/types'
@@ -245,7 +247,7 @@ export function Schedule() {
           >
             {phase === PhaseEnum.BREAK ? (
               <>
-                We're taking a brief break.
+                We're taking a {breakName}.
                 {breakResumeDateDisplay && (
                   <>
                     {' '}
@@ -275,7 +277,9 @@ export function Schedule() {
         ) : (
           <div className="glass-card p-12 text-center space-y-4 border-purple-500/30 w-fit mx-auto">
             <h2 className="text-2xl font-bold text-white">
-              {phase === PhaseEnum.BREAK ? 'Classes Are on Break' : 'Schedule Coming Soon'}
+              {phase === PhaseEnum.BREAK
+                ? `Classes Are on ${breakReason ? `${breakReason} ` : ''}Break`
+                : 'Schedule Coming Soon'}
             </h2>
             <p className="text-slate-400 max-w-xl mx-auto">
               {phase === PhaseEnum.BREAK && breakResumeDateDisplay

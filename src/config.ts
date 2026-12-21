@@ -32,7 +32,40 @@ export const yearsOfExperience = currentYear - startYear
 
 // ─── Phase Configuration ───────────────────────────────────────
 
+// ┌─────────────────────────────────────────────────────────────┐
+// │ CURRENTLY ON CHRISTMAS BREAK (Dec 2026)                     │
+// │ When new batches are announced after Christmas, do this:    │
+// └─────────────────────────────────────────────────────────────┘
+// 1. `phase` (below): set to PhaseEnum.BATCHES_ANNOUNCED before the
+//    batch starts, or PhaseEnum.BATCH_ONGOING once it has started.
+// 2. `breakReason` (below): set to ''. Christmas text appears only in break
+//    messages (phaseConfig[BREAK].cta.description and the break copy in
+//    src/pages/Schedule.tsx). Those show only while phase is BREAK, so keep
+//    that code for future breaks; just clear the reason.
+// 3. `breakResumeDate` in src/utils/functions.ts: set back to null if it was set.
+// 4. `currentBatch`: replace the December crash course with the new batch
+//    (months, year, locations). Also rewrite `seasonDescription`, which still
+//    says "wedding and Christmas season" and is shown in the popup.
+//    `currentBatch` must never be null: promotedBatch and the start-date
+//    helpers read it at load time and would crash.
+//    Use `nextBatch` only when a later batch is announced while
+//    `currentBatch` is still running.
+// 5. `posters`: upload the new posters to ImageKit under /posters/, then add
+//    their paths. Posters are not linked to batches. An empty list hides the
+//    posters section.
+// 6. `showDialog`: set to true to show the schedule tables on /schedule and
+//    the popup. Both are hidden while it is false, in every phase.
+//    Known bug: the popup header reads `promotedBatch.label`, which doesn't
+//    exist (BatchConfig has no label). Fix it before turning the popup on,
+//    e.g. with generateBatchLabel(promotedBatch).
+// 7. Delete this comment block.
+
 export const phase: PhaseEnum = PhaseEnum.BREAK
+
+/** Why we're on break, shown in break-phase messages. Set to '' for a generic break. */
+export const breakReason = 'Christmas'
+/** e.g. "Christmas break", or "brief break" when no reason is set */
+export const breakName = breakReason ? `${breakReason} break` : 'brief break'
 
 // Independent visibility controls
 export const showDialog = false
@@ -171,8 +204,7 @@ export const phaseConfig = {
     // CTA Section
     cta: {
       heading: 'Classes resume soon. Save your spot!',
-      description:
-        "We're taking a brief break, but our new batch is coming. Register now to reserve your spot.",
+      description: `We're taking a ${breakName}, but our new batch is coming. Register now to reserve your spot.`,
       primaryButton: { text: 'Call to Register', href: 'tel:+919823014397' },
       secondaryButton: { text: 'Learn More', href: '/forms' },
     },
