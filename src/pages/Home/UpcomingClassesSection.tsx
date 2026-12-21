@@ -45,6 +45,7 @@ function UpcomingClassesSection({ hideTitle = false }: Props) {
   }
 
   useEffect(() => {
+    if (posters.length === 0) return
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % posters.length)
     }, 5000)
@@ -59,7 +60,7 @@ function UpcomingClassesSection({ hideTitle = false }: Props) {
     setCurrentIndex((prev) => (prev - 1 + posters.length) % posters.length)
   }
 
-  if (!config.showUpcomingClasses) return null
+  if (!config.showUpcomingClasses || posters.length === 0) return null
 
   const { title, title2, description } = config.upcomingClasses
 

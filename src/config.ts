@@ -32,7 +32,7 @@ export const yearsOfExperience = currentYear - startYear
 
 // ─── Phase Configuration ───────────────────────────────────────
 
-export const phase = PhaseEnum.BATCH_ONGOING
+export const phase: PhaseEnum = PhaseEnum.BREAK
 
 // Independent visibility controls
 export const showDialog = false
@@ -74,11 +74,7 @@ export const currentBatch: BatchConfig | null = {
 export const nextBatch: BatchConfig | null = null
 
 /** Posters shown in the upcoming classes section, in order (ImageKit paths) */
-export const posters: string[] = [
-  '/posters/sunday-nov-26.png',
-  '/posters/xmas-2026.jpg',
-  '/posters/xmas-ball-2026.jpg',
-]
+export const posters: string[] = []
 
 /** The batch to promote in popups and CTAs */
 export const promotedBatch: BatchConfig = nextBatch ?? currentBatch
@@ -190,6 +186,7 @@ export const phaseConfig = {
     // Upcoming Classes Section
     upcomingClasses: {
       title: null as string | null,
+      title2: null as string | null,
       description: null as string | null,
     },
 
