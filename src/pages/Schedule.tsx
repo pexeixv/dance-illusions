@@ -202,16 +202,11 @@ export function Schedule() {
         })
       }
     } else if (phase === PhaseEnum.BATCHES_ANNOUNCED) {
+      // Only the announced batch; the previous batch has already ended
       scheduleTables.push({
-        title: generateBatchLabel(currentBatch),
-        data: generateSchedule(currentBatch),
+        title: generateBatchLabel(promotedBatch),
+        data: generateSchedule(promotedBatch),
       })
-      if (nextBatch) {
-        scheduleTables.push({
-          title: generateBatchLabel(nextBatch),
-          data: generateSchedule(nextBatch),
-        })
-      }
     }
   }
 

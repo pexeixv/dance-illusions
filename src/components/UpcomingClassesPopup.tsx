@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { ArrowRight, X } from 'lucide-react'
 import { phase, phaseConfig, promotedBatch } from '@/config'
-import { generatePopupData } from '@/utils/functions'
+import { generateBatchLabel, generatePopupData } from '@/utils/functions'
 
 const upcomingClasses = generatePopupData(promotedBatch)
 
@@ -51,7 +51,9 @@ export function UpcomingClassesPopup() {
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-gradient-to-r from-purple-600/20 to-fuchsia-600/20">
               <div>
-                <p className="text-sm font-medium text-purple-300">{promotedBatch.label}</p>
+                <p className="text-sm font-medium text-purple-300">
+                  {generateBatchLabel(promotedBatch)}
+                </p>
 
                 <h3 className="mt-1 text-xl font-bold text-white">{config.popup.header}</h3>
               </div>

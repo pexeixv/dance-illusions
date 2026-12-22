@@ -119,5 +119,6 @@ export function generatePopupData(batch: BatchConfig) {
 }
 
 export function generateBatchLabel(batch: BatchConfig): string {
-  return `${batch.month1}-${batch.month2} ${batch.year}`
+  const months = [batch.month1, batch.month2].filter(Boolean).join('-')
+  return `${months} ${batch.year}`
 }

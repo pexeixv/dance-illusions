@@ -32,43 +32,26 @@ export const yearsOfExperience = currentYear - startYear
 
 // ─── Phase Configuration ───────────────────────────────────────
 
-// ┌─────────────────────────────────────────────────────────────┐
-// │ CURRENTLY ON CHRISTMAS BREAK (Dec 2026)                     │
-// │ When new batches are announced after Christmas, do this:    │
-// └─────────────────────────────────────────────────────────────┘
-// 1. `phase` (below): set to PhaseEnum.BATCHES_ANNOUNCED before the
-//    batch starts, or PhaseEnum.BATCH_ONGOING once it has started.
-// 2. `breakReason` (below): set to ''. Christmas text appears only in break
-//    messages (phaseConfig[BREAK].cta.description and the break copy in
-//    src/pages/Schedule.tsx). Those show only while phase is BREAK, so keep
-//    that code for future breaks; just clear the reason.
-// 3. `breakResumeDate` in src/utils/functions.ts: set back to null if it was set.
-// 4. `currentBatch`: replace the December crash course with the new batch
-//    (months, year, locations). Also rewrite `seasonDescription`, which still
-//    says "wedding and Christmas season" and is shown in the popup.
-//    `currentBatch` must never be null: promotedBatch and the start-date
-//    helpers read it at load time and would crash.
-//    Use `nextBatch` only when a later batch is announced while
-//    `currentBatch` is still running.
-// 5. `posters`: upload the new posters to ImageKit under /posters/, then add
-//    their paths. Posters are not linked to batches. An empty list hides the
-//    posters section.
-// 6. `showDialog`: set to true to show the schedule tables on /schedule and
-//    the popup. Both are hidden while it is false, in every phase.
-//    Known bug: the popup header reads `promotedBatch.label`, which doesn't
-//    exist (BatchConfig has no label). Fix it before turning the popup on,
-//    e.g. with generateBatchLabel(promotedBatch).
-// 7. Delete this comment block.
+// Phases:
+// - BATCHES_ANNOUNCED: `nextBatch` is announced but hasn't started. /schedule
+//   shows only the promoted batch (nextBatch, or currentBatch if none).
+// - BATCH_ONGOING: `currentBatch` is running. /schedule shows currentBatch,
+//   plus nextBatch if one is set.
+// - BREAK: no batches shown. Set `breakReason` (e.g. 'Christmas') and
+//   `breakResumeDate` in src/utils/functions.ts for the break messages.
+//
+// When the Jan-Feb 2027 batches start (4 Jan): move `nextBatch` into
+// `currentBatch`, set `nextBatch` to null, and set phase to BATCH_ONGOING.
 
-export const phase: PhaseEnum = PhaseEnum.BREAK
+export const phase: PhaseEnum = PhaseEnum.BATCHES_ANNOUNCED
 
 /** Why we're on break, shown in break-phase messages. Set to '' for a generic break. */
-export const breakReason = 'Christmas'
+export const breakReason = ''
 /** e.g. "Christmas break", or "brief break" when no reason is set */
 export const breakName = breakReason ? `${breakReason} break` : 'brief break'
 
 // Independent visibility controls
-export const showDialog = false
+export const showDialog = true
 export const showUpcomingClasses = true
 export const showUpcomingClassesTitle = false
 
@@ -104,10 +87,46 @@ export const currentBatch: BatchConfig | null = {
   ],
 }
 
-export const nextBatch: BatchConfig | null = null
+export const nextBatch: BatchConfig | null = {
+  month1: 'Jan',
+  month2: 'Feb',
+  year: 2027,
+  seasonDescription:
+    'Start the new year on the dance floor with our new Rumba, Bachata and Salsa batches, open to beginners!',
+  locations: [
+    {
+      location: LocationEnum.PORVORIM,
+      dance: DanceEnum.RUMBA,
+      day: [DayEnum.TUESDAY, DayEnum.FRIDAY],
+      time: '7:00 PM - 9:00 PM',
+      level: [LevelEnum.BEGINNER, LevelEnum.INTERMEDIATE],
+      startDate: '2027-01-05',
+    },
+    {
+      location: LocationEnum.VASCO,
+      dance: DanceEnum.BACHATA,
+      day: [DayEnum.WEDNESDAY, DayEnum.SATURDAY],
+      time: '7:00 PM - 9:00 PM',
+      level: [LevelEnum.BEGINNER, LevelEnum.INTERMEDIATE],
+      startDate: '2027-01-06',
+    },
+    {
+      location: LocationEnum.FATORDA,
+      dance: DanceEnum.SALSA,
+      day: [DayEnum.MONDAY, DayEnum.THURSDAY],
+      time: '7:00 PM - 9:00 PM',
+      level: [LevelEnum.BEGINNER, LevelEnum.INTERMEDIATE],
+      startDate: '2027-01-04',
+    },
+  ],
+}
 
 /** Posters shown in the upcoming classes section, in order (ImageKit paths) */
-export const posters: string[] = []
+export const posters: string[] = [
+  '/posters/2027/jan-porvorim.jpg',
+  '/posters/2027/jan-vasco.jpg',
+  '/posters/2027/jan-fatorda.jpg',
+]
 
 /** The batch to promote in popups and CTAs */
 export const promotedBatch: BatchConfig = nextBatch ?? currentBatch
